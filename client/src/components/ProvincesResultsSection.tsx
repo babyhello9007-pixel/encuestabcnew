@@ -1,13 +1,18 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { supabase } from "@/lib/supabase";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell } from "recharts";
 import { Loader2, Search } from "lucide-react";
 import { PROVINCES } from "@/lib/surveyData";
 import PartyLogo from "@/components/PartyLogo";
+import {
+  resolveCanonicalPartyFromReferences,
+  type CanonicalPartyIndex,
+} from "@/lib/canonicalPartyConfig";
 
 interface ProvinceResults {
   provincia: string;
   partido: string;
+  party_key?: string;
   votos: number;
   porcentaje: number;
   edad_promedio: number;
@@ -23,10 +28,10 @@ interface ProvinceSummary {
 }
 
 interface ProvincesResultsSectionProps {
-  partyMeta?: Record<string, { color?: string; logo?: string }>;
+  partyIndex: CanonicalPartyIndex;
 }
 
-export function ProvincesResultsSection({ partyMeta = {} }: ProvincesResultsSectionProps) {
+export function ProvincesResultsSection({ partyIndex }: ProvincesResultsSectionProps) {
   const [provinceResults, setProvinceResults] = useState<ProvinceResults[]>([]);
   const [provinceSummary, setProvinceSummary] = useState<ProvinceSummary[]>([]);
   const [selectedProvince, setSelectedProvince] = useState<string | null>(null);
@@ -70,7 +75,7 @@ export function ProvincesResultsSection({ partyMeta = {} }: ProvincesResultsSect
   if (loading) {
     return (
       <div className="flex justify-center items-center py-12">
-        <Loader2 className="animate-spin w-8 h-8 text-red-600" />
+        <Loader2 className="animate-spin w-8 h-8 text-purple-600" />
       </div>
     );
   }
@@ -83,12 +88,19 @@ export function ProvincesResultsSection({ partyMeta = {} }: ProvincesResultsSect
     ? provinceResults.filter(r => r.provincia === selectedProvince)
     : [];
 
-  const chartData = selectedProvinceResults.map(r => ({
-    name: r.partido,
-    votos: r.votos,
-    porcentaje: r.porcentaje,
-    color: partyMeta[r.partido]?.color || "#9CA3AF"
-  }));
+  const getPartyMeta = (result: ProvinceResults) => {
+    const dbParty = resolveCanonicalPartyFromReferences([result.party_key, result.partido], partyIndex);
+    return {
+      name: dbParty?.display_name || result.partido,
+      color: dbParty?.color || "#64748B",
+      logo: dbParty?.logo_url || "",
+    };
+  };
+
+  const chartData = selectedProvinceResults.map(r => {
+    const meta = getPartyMeta(r);
+    return { name: meta.name, votos: r.votos, porcentaje: r.porcentaje, color: meta.color, logo: meta.logo };
+  });
 
   return (
     <div className="space-y-6">
@@ -103,7 +115,7 @@ export function ProvincesResultsSection({ partyMeta = {} }: ProvincesResultsSect
           onClick={() => setViewMode("summary")}
           className={`px-4 py-2 rounded-lg font-medium transition ${
             viewMode === "summary"
-              ? "bg-red-600 text-white"
+              ? "bg-purple-600 text-white"
               : "bg-slate-200 text-slate-900 hover:bg-slate-300"
           }`}
         >
@@ -113,7 +125,7 @@ export function ProvincesResultsSection({ partyMeta = {} }: ProvincesResultsSect
           onClick={() => setViewMode("detail")}
           className={`px-4 py-2 rounded-lg font-medium transition ${
             viewMode === "detail"
-              ? "bg-red-600 text-white"
+              ? "bg-purple-600 text-white"
               : "bg-slate-200 text-slate-900 hover:bg-slate-300"
           }`}
         >
@@ -132,7 +144,7 @@ export function ProvincesResultsSection({ partyMeta = {} }: ProvincesResultsSect
               placeholder="Buscar provincia..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-red-600"
+              className="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-purple-600"
             />
           </div>
 
@@ -145,13 +157,13 @@ export function ProvincesResultsSection({ partyMeta = {} }: ProvincesResultsSect
                   setSelectedProvince(province.provincia);
                   setViewMode("detail");
                 }}
-                className="bg-white rounded-lg p-4 border border-slate-200 hover:border-red-600 hover:shadow-lg cursor-pointer transition"
+                className="bg-white rounded-lg p-4 border border-slate-200 hover:border-purple-600 hover:shadow-lg cursor-pointer transition"
               >
                 <h3 className="font-bold text-lg text-slate-900 mb-2">{province.provincia}</h3>
                 <div className="grid grid-cols-2 gap-2 text-sm">
                   <div>
                     <p className="text-slate-600">Total de votos</p>
-                    <p className="font-bold text-red-600">{province.total_votos}</p>
+                    <p className="font-bold text-purple-600">{province.total_votos}</p>
                   </div>
                   <div>
                     <p className="text-slate-600">Partidos</p>
@@ -190,8 +202,8 @@ export function ProvincesResultsSection({ partyMeta = {} }: ProvincesResultsSect
                             const data = payload[0].payload;
                             return (
                               <div className="bg-white p-2 border border-slate-200 rounded shadow-lg">
-                                <p className="font-bold text-sm">{data.logo} {data.name}</p>
-                                <p className="text-sm text-red-600">Votos: {data.votos}</p>
+                                <div className="flex items-center gap-2"><PartyLogo src={data.logo} partyName={data.name} size={22} strictExternal /><p className="font-bold text-sm">{data.name}</p></div>
+                                <p className="text-sm text-purple-600">Votos: {data.votos}</p>
                                 <p className="text-sm text-slate-600">Porcentaje: {data.porcentaje}%</p>
                               </div>
                             );
@@ -224,19 +236,15 @@ export function ProvincesResultsSection({ partyMeta = {} }: ProvincesResultsSect
                     </tr>
                   </thead>
                   <tbody>
-                    {selectedProvinceResults.map((result, idx) => (
-                      <tr key={idx} className="border-b border-slate-200 hover:bg-slate-50">
-                        <td className="px-4 py-3 text-sm font-medium text-slate-900">
-                          <span className="inline-flex items-center gap-2">
-                            <PartyLogo src={partyMeta[result.partido]?.logo || ""} partyName={result.partido} size={32} strictExternal />
-                            {result.partido}
-                          </span>
-                        </td>
-                        <td className="px-4 py-3 text-right text-sm font-bold text-red-600">{result.votos}</td>
+                    {selectedProvinceResults.map((result, idx) => {
+                      const meta = getPartyMeta(result);
+                      return <tr key={idx} className="border-b border-slate-200 hover:bg-slate-50">
+                        <td className="px-4 py-3 text-sm font-medium text-slate-900"><span className="inline-flex items-center gap-2"><PartyLogo src={meta.logo} partyName={meta.name} size={32} strictExternal /><span style={{ borderLeft: `4px solid ${meta.color}`, paddingLeft: 8 }}>{meta.name}</span></span></td>
+                        <td className="px-4 py-3 text-right text-sm font-bold text-purple-600">{result.votos}</td>
                         <td className="px-4 py-3 text-right text-sm text-slate-600">{result.porcentaje}%</td>
                         <td className="px-4 py-3 text-right text-sm text-slate-600">{result.edad_promedio}</td>
-                      </tr>
-                    ))}
+                      </tr>;
+                    })}
                   </tbody>
                 </table>
               </div>

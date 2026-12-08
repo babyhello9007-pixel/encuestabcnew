@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   calcularEscanosGeneralesPorProvincia,
+  calcularEscanosGeneralesDesglosadosPorProvincia,
   calcularEscanosProvincia,
   getEscanosPorProvincia,
   getTotalEscanos,
@@ -78,6 +79,16 @@ describe('Ley d\'Hondt por Provincia', () => {
   });
 
   describe('calcularEscanosGeneralesPorProvincia', () => {
+    it('debe mantener el desglose por provincia necesario para el simulador', () => {
+      const desglose = calcularEscanosGeneralesDesglosadosPorProvincia({
+        Madrid: { PP: 100, PSOE: 80 },
+        Barcelona: { PP: 50, PSOE: 100 },
+      });
+
+      expect(Object.values(desglose.Madrid).reduce((a, b) => a + b, 0)).toBe(37);
+      expect(Object.values(desglose.Barcelona).reduce((a, b) => a + b, 0)).toBe(32);
+    });
+
     it('debe calcular escaños totales a nivel nacional', () => {
       const votosPorProvincia: Record<string, Record<string, number>> = {
         'Madrid': {
@@ -152,5 +163,62 @@ describe('Ley d\'Hondt por Provincia', () => {
       // PEQUEÑO debe tener escaños de Barcelona pero no de Madrid
       expect(escanos['PEQUEÑO']).toBeGreaterThan(0);
     });
+  });
+});
+
+
+describe('Cálculo provincial para ámbitos filtrados', () => {
+  it('usa sólo el cupo de Madrid al filtrar una provincia', async () => {
+    const {
+      calcularEscanosFiltradosPorAmbito,
+      calcularEscanosProvincia,
+      getEscanosPorProvincia,
+    } = await import('../dhondtByProvince');
+    const resultado = calcularEscanosFiltradosPorAmbito(
+      { Madrid: { PP: 100, PSOE: 80, VOX: 40 } },
+      ['Madrid'],
+      getEscanosPorProvincia(),
+      calcularEscanosProvincia,
+    );
+
+    expect(resultado.totalEscanosEnAmbito).toBe(37);
+    expect(Object.values(resultado.escanos).reduce((total, value) => total + value, 0)).toBe(37);
+    expect(resultado.provincias).toEqual(['Madrid']);
+    expect(resultado.desglose).toHaveLength(1);
+    expect(resultado.desglose[0]).toMatchObject({ provincia: 'Madrid', cupoEscanos: 37 });
+    expect(Object.values(resultado.desglose[0].escanos).reduce((total, value) => total + value, 0)).toBe(37);
+  });
+
+  it('suma los cupos de Madrid y Barcelona sin redistribuir 350 escaños', async () => {
+    const {
+      calcularEscanosFiltradosPorAmbito,
+      calcularEscanosProvincia,
+      getEscanosPorProvincia,
+    } = await import('../dhondtByProvince');
+    const resultado = calcularEscanosFiltradosPorAmbito(
+      {
+        Madrid: { PP: 100, PSOE: 80 },
+        Barcelona: { PP: 50, PSOE: 100 },
+      },
+      ['Madrid', 'Barcelona'],
+      getEscanosPorProvincia(),
+      calcularEscanosProvincia,
+    );
+
+    expect(resultado.totalEscanosEnAmbito).toBe(69);
+    expect(Object.values(resultado.escanos).reduce((total, value) => total + value, 0)).toBe(69);
+  });
+
+  it('resuelve nombres alternativos de provincias antes de sumar el cupo', async () => {
+    const { calcularEscanosFiltradosPorAmbito, calcularEscanosProvincia, getEscanosPorProvincia } = await import('../dhondtByProvince');
+    const resultado = calcularEscanosFiltradosPorAmbito(
+      { Vizcaya: { PP: 100, PSOE: 80 } },
+      ['Vizcaya'],
+      getEscanosPorProvincia(),
+      calcularEscanosProvincia,
+    );
+
+    expect(resultado.provincias).toEqual(['Bizkaia']);
+    expect(resultado.totalEscanosEnAmbito).toBe(8);
   });
 });

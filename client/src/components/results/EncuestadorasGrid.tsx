@@ -1,215 +1,235 @@
-import { useState, useEffect } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import React, { useMemo, useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { trpc } from "@/lib/trpc";
-import { AlertCircle, ExternalLink, Star } from "lucide-react";
-import { PARTIES_GENERAL, YOUTH_ASSOCIATIONS } from '@/lib/surveyData';
-import PartyLogo from "@/components/PartyLogo";
 
-interface Encuestadora {
-  id: string;
-  nombre: string;
-  sigla?: string;
-  pais?: string;
-  sitio_web?: string;
-  logo_url?: string;
-  credibilidad?: number;
+export interface PartyConfig {
+  id: number;
+  party_key: string;
+  display_name: string;
+  color: string;
+  logo_url: string;
+  party_type?: string;
+  is_active?: boolean;
 }
 
-export default function EncuestadorasGrid() {
-  const [encuestadoras, setEncuestadoras] = useState<Encuestadora[]>([]);
+// Escaños de referencia del Barómetro BC
+const BAROMETRO_BC: Record<string, string> = {
+  PP: "130-133",
+  PSOE: "102",
+  VOX: "70-72",
+  ERC: "10",
+  BILDU: "8",
+  SUMAR: "5",
+  JUNTS: "4-7",
+  PNV: "5",
+  PODEMOS: "4",
+  "Adelante Andalucía": "2",
+  BNG: "2",
+  CC: "1",
+  UPN: "1",
+  "Aliança Catalana": "0-2",
+  D21: "0-1",
+  "Se Acabó La Fiesta": "0",
+  PACMA: "0",
+};
 
-  // Query tRPC para obtener encuestadoras
-  const encuestadorasQuery = trpc.elAnalisis.obtenerEncuestadoras.useQuery();
+// Datos estáticos históricos del CSV
+const CSV_DATA_STATICS: Record<string, { votos: number; pct: number }> = {
+  PP: { votos: 8263724, pct: 32.62 },
+  PSOE: { votos: 6628162, pct: 26.17 },
+  VOX: { votos: 4410736, pct: 17.41 },
+  SUMAR: { votos: 1592018, pct: 6.28 },
+  PODEMOS: { votos: 834050, pct: 3.29 },
+  ERC: { votos: 529759, pct: 2.09 },
+  "Se Acabó La Fiesta": { votos: 454934, pct: 1.80 },
+  "Adelante Andalucía": { votos: 395046, pct: 1.56 },
+  BILDU: { votos: 353169, pct: 1.39 },
+  JUNTS: { votos: 302719, pct: 1.20 },
+  PNV: { votos: 252263, pct: 1.00 },
+  BNG: { votos: 201809, pct: 0.80 },
+  CC: { votos: 126132, pct: 0.50 },
+  UPN: { votos: 50453, pct: 0.20 },
+};
 
-  useEffect(() => {
-    if (encuestadorasQuery.data) {
-      setEncuestadoras(encuestadorasQuery.data as any);
-    }
-  }, [encuestadorasQuery.data]);
+/**
+ * Función auxiliar para normalizar claves y evitar fallos por tildes,
+ * mayúsculas/minúsculas o caracteres especiales.
+ */
+function normalizeKey(str: string): string {
+  if (!str) return "";
+  return str
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+}
 
-  const getCredibilidadColor = (credibilidad?: number) => {
-    if (!credibilidad) return "bg-gray-100 text-gray-700";
-    if (credibilidad >= 80) return "bg-green-100 text-green-700";
-    if (credibilidad >= 60) return "bg-blue-100 text-blue-700";
-    if (credibilidad >= 40) return "bg-yellow-100 text-yellow-700";
-    return "bg-red-100 text-red-700";
+interface Props {
+  partyConfigs?: PartyConfig[];
+  respuestasDB?: Array<{
+    party_key: string;
+    total_votos_raw?: number;
+    total_votos?: number;
+    porcentaje_voto: number;
+  }>;
+  csvMediaData?: Record<string, { votos: number; pct: number }>;
+}
+
+export default function BarometroGenerales({
+  partyConfigs = [],
+  respuestasDB = [],
+  csvMediaData,
+}: Props) {
+  const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({});
+
+  const handleImageError = (key: string) => {
+    setImageErrors((prev) => ({ ...prev, [key]: true }));
   };
 
-  const getCredibilidadLabel = (credibilidad?: number) => {
-    if (!credibilidad) return "Sin calificar";
-    if (credibilidad >= 80) return "Muy confiable";
-    if (credibilidad >= 60) return "Confiable";
-    if (credibilidad >= 40) return "Moderada";
-    return "Baja confiabilidad";
-  };
+  const effectiveCsvData = useMemo(() => {
+    return csvMediaData && Object.keys(csvMediaData).length > 0
+      ? csvMediaData
+      : CSV_DATA_STATICS;
+  }, [csvMediaData]);
 
-  if (encuestadorasQuery.isLoading) {
-    return (
-      <Card>
-        <CardHeader>
-          <CardTitle>Encuestadoras</CardTitle>
-          <CardDescription>Cargando lista de encuestadoras...</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="text-center py-8 text-muted-foreground">
-            Cargando encuestadoras...
-          </div>
-        </CardContent>
-      </Card>
-    );
-  }
+  // Mapa de configuraciones indexado por clave normalizada
+  const partyConfigMap = useMemo(() => {
+    const map = new Map<string, PartyConfig>();
+    partyConfigs.forEach((p) => {
+      if (p.party_key) map.set(normalizeKey(p.party_key), p);
+      if (p.display_name) map.set(normalizeKey(p.display_name), p);
+    });
+    return map;
+  }, [partyConfigs]);
 
-  if (encuestadorasQuery.isError) {
-    return (
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <AlertCircle className="w-5 h-5 text-red-500" />
-            Error al cargar encuestadoras
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="text-center py-8 text-muted-foreground">
-            No se pudieron cargar las encuestadoras
-          </div>
-        </CardContent>
-      </Card>
-    );
-  }
+  // Mapa de respuestas DB indexado por clave normalizada
+  const respuestasMap = useMemo(() => {
+    const map = new Map<string, { count: number; pct: number }>();
+    respuestasDB.forEach((item) => {
+      if (item.party_key) {
+        const votes = Number(item.total_votos ?? item.total_votos_raw ?? 0);
+        const percentage = Number(item.porcentaje_voto ?? 0);
+        map.set(normalizeKey(item.party_key), {
+          count: votes,
+          pct: percentage,
+        });
+      }
+    });
+    return map;
+  }, [respuestasDB]);
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Encuestadoras Activas</CardTitle>
+    <Card className="w-full shadow-lg border border-border">
+      <CardHeader className="border-b bg-muted/10">
+        <CardTitle className="text-xl font-bold">Barómetro de Elecciones Generales</CardTitle>
         <CardDescription>
-          {encuestadoras.length} encuestadoras registradas en el sistema
+          Comparativa de escaños, datos procesados del CSV y respuestas registradas en tiempo real.
         </CardDescription>
       </CardHeader>
-      <CardContent>
-        {encuestadoras.length === 0 ? (
-          <div className="text-center py-8 text-muted-foreground">
-            No hay encuestadoras disponibles
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {encuestadoras.map((encuestadora) => {
-              // Buscar el logo en PARTIES_GENERAL o YOUTH_ASSOCIATIONS basándose en el nombre
-              let logoUrl = encuestadora.logo_url;
-              
-              // Si no hay logo, buscar en PARTIES_GENERAL por nombre
-              if (!logoUrl) {
-                for (const [key, partyData] of Object.entries(PARTIES_GENERAL)) {
-                  if (partyData.name === encuestadora.nombre) {
-                    logoUrl = partyData.logo;
-                    break;
-                  }
-                }
-              }
-              
-              // Si aún no hay logo, buscar en YOUTH_ASSOCIATIONS por nombre
-              if (!logoUrl) {
-                for (const [key, assocData] of Object.entries(YOUTH_ASSOCIATIONS)) {
-                  if (assocData.name === encuestadora.nombre) {
-                    logoUrl = assocData.logo;
-                    break;
-                  }
-                }
-              }
-              
-              // Si aún no hay logo, intentar con el ID en PARTIES_GENERAL
-              if (!logoUrl) {
-                const partyData = PARTIES_GENERAL[encuestadora.id as keyof typeof PARTIES_GENERAL];
-                if (partyData) {
-                  logoUrl = partyData.logo;
-                }
-              }
-              
-              // Si aún no hay logo, intentar con el ID en YOUTH_ASSOCIATIONS
-              if (!logoUrl) {
-                const assocData = YOUTH_ASSOCIATIONS[encuestadora.id as keyof typeof YOUTH_ASSOCIATIONS];
-                if (assocData) {
-                  logoUrl = assocData.logo;
-                }
-              }
 
-              return (
-                <div
-                  key={encuestadora.id}
-                  className="border border-border rounded-lg p-4 hover:shadow-md transition-shadow"
-                >
-                  {/* Logo */}
-                  {logoUrl ? (
-                    <div className="mb-3 h-16 flex items-center justify-center bg-gray-50 rounded">
-                      <PartyLogo src={logoUrl} alt={encuestadora.nombre} partyName={encuestadora.nombre} size={48} />
-                    </div>
-                  ) : (
-                    <div className="mb-3 h-16 flex items-center justify-center bg-gray-50 rounded text-gray-400">
-                      <span className="text-sm">Sin logo</span>
-                    </div>
-                  )}
+      <CardContent className="p-6">
+        <div className="space-y-3">
+          {Object.keys(BAROMETRO_BC).map((key) => {
+            const normalized = normalizeKey(key);
 
-                  {/* Nombre y Sigla */}
-                  <div className="mb-2">
-                    <h3 className="font-semibold text-sm line-clamp-2">
-                      {encuestadora.nombre}
-                    </h3>
-                    {encuestadora.sigla && (
-                      <p className="text-xs text-muted-foreground">
-                        {encuestadora.sigla}
-                      </p>
+            // Búsqueda flexible de configuración de partido
+            const config = partyConfigMap.get(normalized);
+
+            // Búsqueda flexible de métricas CSV
+            const csvEntryKey = Object.keys(effectiveCsvData).find(
+              (k) => normalizeKey(k) === normalized
+            );
+            const csvInfo = csvEntryKey ? effectiveCsvData[csvEntryKey] : undefined;
+
+            // Búsqueda de métricas DB
+            const dbInfo = respuestasMap.get(normalized);
+
+            const logoUrl = config?.logo_url;
+            const partyColor = config?.color || "#6b7280";
+            const partyDisplayName = config?.display_name || key;
+            const hasImageError = imageErrors[key] || !logoUrl;
+
+            const escanos = BAROMETRO_BC[key];
+
+            return (
+              <div
+                key={key}
+                className="flex flex-col md:flex-row md:items-center justify-between p-3.5 rounded-lg border bg-card hover:bg-muted/5 transition-colors gap-4"
+              >
+                {/* Logo & Partido */}
+                <div className="flex items-center gap-3 min-w-[260px]">
+                  <div
+                    className="w-10 h-10 rounded-lg flex items-center justify-center p-1 border shadow-xs shrink-0 overflow-hidden"
+                    style={{
+                      backgroundColor: `${partyColor}15`,
+                      borderColor: partyColor,
+                    }}
+                  >
+                    {!hasImageError && logoUrl ? (
+                      <img
+                        src={logoUrl}
+                        alt={partyDisplayName}
+                        className="w-full h-full object-contain"
+                        onError={() => handleImageError(key)}
+                      />
+                    ) : (
+                      <span className="text-xs font-bold font-mono" style={{ color: partyColor }}>
+                        {key.slice(0, 3).toUpperCase()}
+                      </span>
                     )}
                   </div>
 
-                  {/* Credibilidad */}
-                  {encuestadora.credibilidad !== undefined && (
-                    <div className="mb-3 flex items-center gap-2">
-                      <div className="flex-1 bg-gray-200 rounded-full h-2">
-                        <div
-                          className="bg-blue-500 h-2 rounded-full"
-                          style={{
-                            width: `${encuestadora.credibilidad}%`,
-                          }}
-                        />
-                      </div>
-                      <span className="text-xs font-medium">
-                        {encuestadora.credibilidad}%
-                      </span>
-                    </div>
-                  )}
-
-                  {/* Badge de confiabilidad */}
-                  {encuestadora.credibilidad !== undefined && (
-                    <Badge className={`mb-3 ${getCredibilidadColor(encuestadora.credibilidad)}`}>
-                      <Star className="w-3 h-3 mr-1" />
-                      {getCredibilidadLabel(encuestadora.credibilidad)}
-                    </Badge>
-                  )}
-
-                  {/* País */}
-                  {encuestadora.pais && (
-                    <p className="text-xs text-muted-foreground mb-2">
-                      📍 {encuestadora.pais}
-                    </p>
-                  )}
-
-                  {/* Sitio web */}
-                  {encuestadora.sitio_web && (
-                    <a
-                      href={encuestadora.sitio_web}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs text-blue-600 hover:text-blue-800 flex items-center gap-1 mt-2"
-                    >
-                      <ExternalLink className="w-3 h-3" />
-                      Sitio web
-                    </a>
-                  )}
+                  <div>
+                    <h4 className="font-bold text-sm text-foreground flex items-center gap-2">
+                      <span
+                        className="w-2.5 h-2.5 rounded-full shrink-0"
+                        style={{ backgroundColor: partyColor }}
+                      />
+                      {partyDisplayName}
+                    </h4>
+                    <span className="text-xs text-muted-foreground font-mono">{key}</span>
+                  </div>
                 </div>
-              );
-            })}
-          </div>
-        )}
+
+                {/* Métricas */}
+                <div className="grid grid-cols-3 gap-4 items-center flex-1 max-w-xl text-center md:text-right">
+                  <div>
+                    <span className="text-[10px] text-muted-foreground uppercase font-bold block">
+                      Escaños BC
+                    </span>
+                    <Badge
+                      className="text-xs font-bold text-white px-2 py-0.5 border-none"
+                      style={{ backgroundColor: partyColor }}
+                    >
+                      {escanos}
+                    </Badge>
+                  </div>
+
+                  <div>
+                    <span className="text-[10px] text-muted-foreground uppercase font-bold block">
+                      Voto CSV (%)
+                    </span>
+                    <span className="text-sm font-semibold text-foreground">
+                      {csvInfo ? `${csvInfo.pct}%` : "—"}
+                    </span>
+                  </div>
+
+                  <div>
+                    <span className="text-[10px] text-muted-foreground uppercase font-bold block">
+                      Respuestas
+                    </span>
+                    <span className="text-sm font-bold text-foreground">
+                      {dbInfo ? `${dbInfo.pct.toFixed(2)}%` : "0%"}
+                      <span className="text-xs font-normal text-muted-foreground block md:inline md:ml-1">
+                        ({dbInfo ? dbInfo.count : 0})
+                      </span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </CardContent>
     </Card>
   );

@@ -1,5 +1,16 @@
-import { useState, useEffect } from 'react';
-import { EMBEDDED_LOGOS } from '@/lib/embeddedLogos';
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+type EmbeddedLogos = Record<string, string>;
+
+const findEmbeddedLogo = (source: string, logos: EmbeddedLogos) => {
+  const filename = source.split('/').pop() || '';
+  if (filename && logos[filename]) return logos[filename];
+  const basename = filename.replace(/\.[^.]+$/, '').toLowerCase();
+  const embeddedKey = Object.keys(logos).find(key =>
+    key.toLowerCase().includes(basename) || basename.includes(key.toLowerCase().replace(/\.[^.]+$/, ''))
+  );
+  return embeddedKey ? logos[embeddedKey] : undefined;
+};
 
 interface ImageLoaderProps {
   src: string;
@@ -8,6 +19,7 @@ interface ImageLoaderProps {
   size?: number;
   className?: string;
   style?: React.CSSProperties;
+  strictExternal?: boolean;
 }
 
 export default function ImageLoader({ 
@@ -16,7 +28,8 @@ export default function ImageLoader({
   fallbackText = '?',
   size = 48,
   className = '',
-  style = {}
+  style = {},
+  strictExternal = false,
 }: ImageLoaderProps) {
   const isValidImageSource = (value: string) => {
     if (!value) return false;
@@ -27,21 +40,26 @@ export default function ImageLoader({
     return false;
   };
 
+  // Las URLs temporales de perfiles de X y LinkedIn caducan con frecuencia.
+  // En vez de generar 404 y dejar un hueco, se muestra directamente el avatar
+  // de iniciales hasta que se cargue una imagen persistente en la configuración.
+  const isEphemeralProfileUrl = (value: string) => /(^|\/\/)(pbs\.twimg\.com|media\.licdn\.com)\//i.test(value);
+
+  const embeddedLogosRef = useRef<EmbeddedLogos | null>(null);
+  const embeddedLogosPromiseRef = useRef<Promise<EmbeddedLogos> | null>(null);
+  const loadEmbeddedLogos = useCallback(async () => {
+    if (embeddedLogosRef.current) return embeddedLogosRef.current;
+    if (!embeddedLogosPromiseRef.current) {
+      embeddedLogosPromiseRef.current = import('@/lib/embeddedLogos').then(module => {
+        embeddedLogosRef.current = module.EMBEDDED_LOGOS;
+        return module.EMBEDDED_LOGOS;
+      });
+    }
+    return embeddedLogosPromiseRef.current;
+  }, []);
+
   const [currentSrc, setCurrentSrc] = useState<string>(() => {
-    if (!isValidImageSource(src)) return '';
-    // Primero intenta obtener desde logos embebidos
-    const filename = src.split('/').pop() || '';
-    if (filename && EMBEDDED_LOGOS[filename]) {
-      return EMBEDDED_LOGOS[filename];
-    }
-    // Buscar variantes (ej: arran-new.png si busca arran.png)
-    const basename = filename.replace(/\.[^.]+$/, '').toLowerCase();
-    const embeddedKey = Object.keys(EMBEDDED_LOGOS).find(key => 
-      key.toLowerCase().includes(basename) || basename.includes(key.toLowerCase().replace(/\.[^.]+$/, ''))
-    );
-    if (embeddedKey) {
-      return EMBEDDED_LOGOS[embeddedKey];
-    }
+    if (!isValidImageSource(src) || (!strictExternal && isEphemeralProfileUrl(src))) return '';
     return src;
   });
   const [hasError, setHasError] = useState(false);
@@ -49,39 +67,27 @@ export default function ImageLoader({
   const [attemptCount, setAttemptCount] = useState(0);
 
   useEffect(() => {
-    if (!isValidImageSource(src)) {
+    if (!isValidImageSource(src) || (!strictExternal && isEphemeralProfileUrl(src))) {
       setCurrentSrc('');
       setHasError(true);
       setIsLoading(false);
       return;
     }
-    const filename = src.split('/').pop() || '';
-    if (filename && EMBEDDED_LOGOS[filename]) {
-      setCurrentSrc(EMBEDDED_LOGOS[filename]);
-    } else {
-      // Buscar variantes (ej: arran-new.png si busca arran.png)
-      const basename = filename.replace(/\.[^.]+$/, '').toLowerCase();
-      const embeddedKey = Object.keys(EMBEDDED_LOGOS).find(key => 
-        key.toLowerCase().includes(basename) || basename.includes(key.toLowerCase().replace(/\.[^.]+$/, ''))
-      );
-      if (embeddedKey) {
-        setCurrentSrc(EMBEDDED_LOGOS[embeddedKey]);
-      } else {
-        setCurrentSrc(src);
-      }
-    }
+
+    setCurrentSrc(src);
     setHasError(false);
     setIsLoading(true);
     setAttemptCount(0);
-  }, [src]);
+  }, [loadEmbeddedLogos, src, strictExternal]);
 
   const generateFallbacks = (originalSrc: string): string[] => {
+    const embeddedLogos = embeddedLogosRef.current ?? {};
     const fallbacks = [originalSrc];
     const filename = originalSrc.split('/').pop() || '';
     
     // Si existe en logos embebidos, agregarlo como fallback
-    if (filename && EMBEDDED_LOGOS[filename] && !fallbacks.includes(EMBEDDED_LOGOS[filename])) {
-      fallbacks.push(EMBEDDED_LOGOS[filename]);
+    if (filename && embeddedLogos[filename] && !fallbacks.includes(embeddedLogos[filename])) {
+      fallbacks.push(embeddedLogos[filename]);
     }
     
     // Variante 1: Cambiar acentos
@@ -95,8 +101,8 @@ export default function ImageLoader({
     if (noAccents !== originalSrc) {
       fallbacks.push(noAccents);
       const noAccentsFilename = noAccents.split('/').pop() || '';
-      if (noAccentsFilename && EMBEDDED_LOGOS[noAccentsFilename]) {
-        fallbacks.push(EMBEDDED_LOGOS[noAccentsFilename]);
+      if (noAccentsFilename && embeddedLogos[noAccentsFilename]) {
+        fallbacks.push(embeddedLogos[noAccentsFilename]);
       }
     }
     
@@ -128,49 +134,58 @@ export default function ImageLoader({
       setIsLoading(false);
       return;
     }
-    const fallbacks = generateFallbacks(currentSrc);
-    const currentIndex = fallbacks.indexOf(currentSrc);
-    const newAttempt = attemptCount + 1;
-    setAttemptCount(newAttempt);
-    
-    if (currentIndex < fallbacks.length - 1) {
-      // Reintentar con siguiente fallback
-      const nextSrc = fallbacks[currentIndex + 1];
-      if (import.meta.env.DEV) {
-        console.warn(`ImageLoader: Failed to load ${currentSrc}, trying ${nextSrc}`);
-      }
-      setCurrentSrc(nextSrc);
-    } else if (newAttempt < 3) {
-      // Último intento: buscar en EMBEDDED_LOGOS por similitud exhaustiva
-      const filename = src.split('/').pop() || '';
-      const basename = filename.replace(/\.[^.]+$/, '').toLowerCase();
-      
-      const embeddedKeys = Object.keys(EMBEDDED_LOGOS);
-      const similarKey = embeddedKeys.find(key => {
-        const keyBase = key.replace(/\.[^.]+$/, '').toLowerCase();
-        return keyBase.includes(basename) || basename.includes(keyBase) || 
-               keyBase.replace(/[-_]/g, '') === basename.replace(/[-_]/g, '');
-      });
-      
-      if (similarKey && EMBEDDED_LOGOS[similarKey]) {
-        if (import.meta.env.DEV) {
-          console.warn(`ImageLoader: Using embedded logo ${similarKey} for ${filename}`);
-        }
-        setCurrentSrc(EMBEDDED_LOGOS[similarKey]);
-      } else {
-        if (import.meta.env.DEV) {
-          console.error(`ImageLoader: No logo found for ${filename}`);
-        }
-        setHasError(true);
-        setIsLoading(false);
-      }
-    } else {
-      if (import.meta.env.DEV) {
-        console.error(`ImageLoader: Failed after multiple attempts for ${src}`);
-      }
+    if (strictExternal) {
       setHasError(true);
       setIsLoading(false);
+      return;
     }
+
+    const failedSrc = currentSrc;
+    const fallbacks = generateFallbacks(failedSrc);
+    const currentIndex = fallbacks.indexOf(failedSrc);
+    const newAttempt = attemptCount + 1;
+    setAttemptCount(newAttempt);
+
+    if (currentIndex < fallbacks.length - 1) {
+      const nextSrc = fallbacks[currentIndex + 1];
+      if (import.meta.env.DEV) {
+        console.warn(`ImageLoader: Failed to load ${failedSrc}, trying ${nextSrc}`);
+      }
+      setCurrentSrc(nextSrc);
+      return;
+    }
+
+    if (newAttempt < 3) {
+      const filename = src.split('/').pop() || '';
+      void loadEmbeddedLogos().then(logos => {
+        if (currentSrc !== failedSrc) return;
+        const embeddedSrc = findEmbeddedLogo(src, logos);
+        if (embeddedSrc) {
+          if (import.meta.env.DEV) {
+            console.warn(`ImageLoader: Using embedded logo for ${filename}`);
+          }
+          setCurrentSrc(embeddedSrc);
+        } else {
+          if (import.meta.env.DEV) {
+            console.error(`ImageLoader: No logo found for ${filename}`);
+          }
+          setHasError(true);
+          setIsLoading(false);
+        }
+      }).catch(() => {
+        if (currentSrc === failedSrc) {
+          setHasError(true);
+          setIsLoading(false);
+        }
+      });
+      return;
+    }
+
+    if (import.meta.env.DEV) {
+      console.error(`ImageLoader: Failed after multiple attempts for ${src}`);
+    }
+    setHasError(true);
+    setIsLoading(false);
   };
 
   const handleLoad = () => {
@@ -196,6 +211,7 @@ export default function ImageLoader({
     
     return (
       <div
+        className={className}
         style={{
           width: `${size}px`,
           height: `${size}px`,
@@ -244,7 +260,7 @@ export default function ImageLoader({
       }}
       loading="eager"
       decoding="async"
-      crossOrigin="anonymous"
+      crossOrigin={strictExternal ? undefined : "anonymous"}
       className={className}
     />
   );

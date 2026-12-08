@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { RefreshCw, Plus, Trash2 } from "lucide-react";
-import { calcularEscanosGeneralesPorProvincia, obtenerEstadisticas } from "@/lib/dhondt";
+import { obtenerEstadisticas } from "@/lib/dhondt";
+import { calcularEscanosGeneralesDesglosadosPorProvincia } from "@/lib/dhondtByProvince";
 
 interface SimulatorProps {
   generalStats: any[];
@@ -84,7 +85,7 @@ export default function ElectoralSimulator({ generalStats, generalPartyMap, voto
   // Calcular escaños por provincia
   const simulatorEscanosByProvince = useMemo(() => {
     if (!Object.keys(effectiveVotesByProvince).length) return {};
-    return calcularEscanosGeneralesPorProvincia(effectiveVotesByProvince);
+    return calcularEscanosGeneralesDesglosadosPorProvincia(effectiveVotesByProvince);
   }, [effectiveVotesByProvince]);
 
   // Calcular estadísticas finales
@@ -187,7 +188,7 @@ export default function ElectoralSimulator({ generalStats, generalPartyMap, voto
         }}>
           <div>
             <h2 style={{
-              fontFamily: "'Playfair Display', serif",
+              fontFamily: "TVP",
               fontSize: 20,
               fontWeight: 800,
               color: "#f0eff8",
@@ -762,7 +763,7 @@ export default function ElectoralSimulator({ generalStats, generalPartyMap, voto
                   }} />
                 </div>
                 <span style={{
-                  fontFamily: "'Playfair Display', serif",
+                  fontFamily: "TVP",
                   fontSize: 18,
                   fontWeight: 800,
                   minWidth: 32,

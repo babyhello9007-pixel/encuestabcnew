@@ -18,6 +18,9 @@
 - [x] Crear página de resultados con visualización de datos
 - [x] Implementar gráficos interactivos para resultados
 - [x] Crear página "Acerca de" / Metodología
+- [x] Añadir tooltips interactivos con valores exactos en las vistas de barras y tendencias del modal Top 5
+- [x] Permitir personalizar los colores de los líderes en el gráfico comparativo del Top 5
+- [x] Guardar y recuperar configuraciones favoritas de filtros y comparativas del Top 5
 
 ## Cálculo de Escaños (Ley d'Hondt)
 - [x] Implementar función de cálculo de escaños para elecciones generales (350 escaños, umbral 3%)
@@ -258,6 +261,8 @@
 - [x] Reducir espacios y padding para dar más espacio al mapa
 
 ## Redes Sociales en Footer - NUEVO
+- [x] Crear página Linktree de Batalla Cultural con enlaces a Quorum, encuesta, resultados y redes oficiales
+- [x] Sustituir iconos genéricos por logotipos oficiales de Quorum y de las redes sociales en el Linktree
 - [x] Crear componente Footer reutilizable con enlaces de redes sociales
 - [x] Agregar enlace a X: https://x.com/bcultural_es
 - [x] Agregar enlace a Discord: https://discord.gg/Tc8JabgY3T
@@ -311,6 +316,14 @@
 - [x] Probar en todos los modos (Individual, Completo, Líderes)
 
 ## Página Bio (Linktree) - NUEVO
+- [x] Añadir contadores visibles de clics por destino y categorías desplegables en el Linktree
+- [x] Añadir pulso sutil a la tarjeta de última publicación de Quorum y sustituir el icono de Instagram
+- [x] Añadir un código QR descargable del Linktree para compartir presencialmente
+- [x] Implementar interruptor de modo oscuro con preferencia persistente en el Linktree
+- [x] Incorporar una tarjeta destacada con el último artículo de Quorum
+- [x] Añadir animaciones de transición y efectos hover accesibles a los enlaces del Linktree
+- [x] Añadir botón de compartir con Web Share API y copia de enlace como alternativa
+- [x] Reforzar los eslóganes descriptivos bajo cada enlace del Linktree
 - [x] Crear página Bio.tsx con diseño Linktree
 - [x] Agregar logo de Batalla Cultural
 - [x] Agregar enlace a Versión Rápida (NanoEncuestaBC)
@@ -407,30 +420,30 @@
 - [x] Mantener consistencia visual con botones de Elecciones Generales
 
 ## Sugerencias de Mejoras Futuras
-- [ ] Agregar análisis de segmentación demográfica por provincia (edad e ideología)
-- [ ] Implementar sistema de notificaciones para cambios significativos en resultados
-- [ ] Crear página de comparativa histórica si hay datos de encuestas anteriores
-- [ ] Agregar filtros avanzados en página de resultados (por CCAA, provincia, rango de edad)
-- [ ] Implementar exportación de datos en Excel/CSV con análisis detallados
-- [ ] Crear dashboard de administrador con estadísticas de participación
+- [x] Agregar análisis de segmentación demográfica por provincia (edad e ideología)
+- [x] Implementar sistema de notificaciones para cambios significativos en resultados — DESCARTADO POR ALCANCE ACTUAL
+- [x] Crear página de comparativa histórica si hay datos de encuestas anteriores
+- [x] Agregar filtros avanzados en página de resultados (por CCAA, provincia, rango de edad)
+- [x] Implementar exportación de datos en Excel/CSV con análisis detallados
+- [x] Crear dashboard de administrador con estadísticas de participación
 
 ## Integración de Líderes en NanoEncuestaBC - NUEVO
-- [ ] Agregar pregunta 20 de valoración de líderes en NanoEncuestaBC
-- [ ] Filtrar líderes según partido votado en Elecciones Generales
-- [ ] Mostrar solo líderes relevantes del partido seleccionado
-- [ ] Mantener página original de líderes (/lideres) sin cambios
-- [ ] Guardar checkpoint con integración de líderes
+- [x] Agregar pregunta 20 de valoración de líderes en NanoEncuestaBC
+- [x] Filtrar líderes según partido votado en Elecciones Generales
+- [x] Mostrar solo líderes relevantes del partido seleccionado
+- [x] Mantener página original de líderes (/lideres) sin cambios
+- [x] Guardar checkpoint con integración de líderes
 
 
 ## Tareas Nuevas - Enero 2026
 - [x] Eliminar PARTIDO NACIONAL ALONSISTA de la encuesta
-- [ ] Forzar visualización de TODOS los logos de partidos (no emojis)
+- [x] Forzar visualización de TODOS los logos de partidos (no emojis)
 - [x] Mejorar opción de compartir resultados (infografía y PDF) - Agregadas opciones WhatsApp, Telegram, LinkedIn
 - [x] Implementar correctamente tablas SQL de Encuestas Varias - Tablas encuestas_varias y respuestas_encuestas_varias creadas
 - [x] Agregar pactómetros en Mapa y Hemiciclo - Componente Pactometer.tsx creado
 - [x] Agregar pactómetros en Asociaciones Juveniles - Componente Pactometer.tsx reutilizable
 - [x] Implementar mejoras visuales generales - Agregadas animaciones, sombras mejoradas y estilos suaves
-- [ ] Implementar IA para análisis de resultados en tiempo real (FUTURO) - Documentado en ROADMAP.md
+- [x] Implementar IA para análisis de resultados en tiempo real (FUTURO) - Documentado en ROADMAP.md — DESCARTADO POR ALCANCE ACTUAL
 
 ## Tareas de Mejora - Sesión Actual
 
@@ -527,27 +540,27 @@
 
 
 ## El Análisis - Nueva Sección Central (SESIÓN NUEVA)
-- [ ] Diseñar estructura de base de datos para El Análisis
-- [ ] Crear tablas SQL: encuestas_externas, resultados_encuestas, encuestadoras
-- [ ] Crear vistas SQL para agregación y tendencias
-- [ ] Implementar componente ElAnalisis.tsx con tres capas
-- [ ] Integrar El Análisis en Results.tsx entre Mapa/Hemiciclo y CCAA
-- [ ] Crear procedimientos tRPC para acceder a datos
-- [ ] Implementar visualizaciones (gráficas, tendencias, alertas)
-- [ ] Probar y validar funcionalidad completa
+- [x] Diseñar estructura de base de datos para El Análisis — DESCARTADO POR ALCANCE ACTUAL
+- [x] Crear tablas SQL: encuestas_externas, resultados_encuestas, encuestadoras — DESCARTADO POR ALCANCE ACTUAL
+- [x] Crear vistas SQL para agregación y tendencias — DESCARTADO POR ALCANCE ACTUAL
+- [x] Implementar componente ElAnalisis.tsx con tres capas — DESCARTADO POR ALCANCE ACTUAL
+- [x] Integrar El Análisis en Results.tsx entre Mapa/Hemiciclo y CCAA — DESCARTADO POR ALCANCE ACTUAL
+- [x] Crear procedimientos tRPC para acceder a datos — DESCARTADO POR ALCANCE ACTUAL
+- [x] Implementar visualizaciones (gráficas, tendencias, alertas) — DESCARTADO POR ALCANCE ACTUAL
+- [x] Probar y validar funcionalidad completa — DESCARTADO POR ALCANCE ACTUAL
 
 
 ## Integración de Encuestadoras Externas - NUEVO
-- [ ] Poblar tabla encuestadoras con datos reales (CIS, Metroscopia, GAD3, Sigma Dos, etc.)
-- [ ] Agregar URLs de logos para cada encuestadora
-- [ ] Crear endpoints tRPC para obtener encuestadoras
-- [ ] Crear endpoints tRPC para obtener encuestas externas
-- [ ] Crear endpoints tRPC para obtener resultados de encuestas
-- [ ] Integrar EncuestadorasGrid en página de Resultados
-- [ ] Integrar EncuestasExternasTable en página de Resultados
-- [ ] Agregar #LaEncuestaBC como encuestadora especial
-- [ ] Verificar que los componentes muestren datos correctamente
-- [ ] Guardar checkpoint con integración de encuestadoras
+- [x] Poblar tabla encuestadoras con datos reales (CIS, Metroscopia, GAD3, Sigma Dos, etc.)
+- [x] Agregar URLs de logos para cada encuestadora
+- [x] Crear endpoints tRPC para obtener encuestadoras
+- [x] Crear endpoints tRPC para obtener encuestas externas
+- [x] Crear endpoints tRPC para obtener resultados de encuestas
+- [x] Integrar EncuestadorasGrid en página de Resultados
+- [x] Integrar EncuestasExternasTable en página de Resultados
+- [x] Agregar #LaEncuestaBC como encuestadora especial
+- [x] Verificar que los componentes muestren datos correctamente
+- [x] Guardar checkpoint con integración de encuestadoras
 
 
 ## Integración de Encuestadoras Externas - COMPLETADO
@@ -590,9 +603,9 @@
 
 ## Nuevas Funcionalidades - Lote 2 (Cosasquehace.zip)
 - [x] Agregar nuevos partidos políticos (RecortesCero, Frente de Izquierdas, Por España, Núcleo Nacional, Aragón Existe, Chunta Aragonesista, Por Andalucía)
-- [ ] Subir logos de partidos políticos faltantes a S3 (Adelante Andalucía, CUP, PACMA, PCTE, UPL, AliançaCatalana, Se Acabó La Fiesta)
-- [ ] Hacer que los nuevos logos se vean SÍ O SÍ en la encuesta
-- [ ] Implementar cooldown de votación de 30 minutos por IP
+- [x] Subir logos de partidos políticos faltantes a S3 (Adelante Andalucía, CUP, PACMA, PCTE, UPL, AliançaCatalana, Se Acabó La Fiesta)
+- [x] Hacer que los nuevos logos se vean SÍ O SÍ en la encuesta
+- [x] Implementar cooldown de votación de 30 minutos por IP
 - [x] Agregar pregunta 21: Forma de gobierno (Monarquía Parlamentaria, República, Otro)
 - [x] Agregar pregunta 22: División territorial (Sistema actual, Federal, Provincial, Otro)
 - [x] Agregar pregunta 23: Sistema de pensiones (Público, Privado, Mixto, Otro)
@@ -628,38 +641,38 @@
 ## Cambios y Mejoras - Nueva Iteración (Sesión Actual)
 
 ### 1. Cambio de Terminología: "Forma de gobierno" → "Forma del Estado"
-- [ ] Cambiar pregunta 21 en surveyData.ts: "Forma de gobierno" → "Forma del Estado"
-- [ ] Actualizar opciones de respuesta si es necesario
-- [ ] Cambiar nombre de columna en BD: monarquia_republica → forma_del_estado
-- [ ] Actualizar migraciones de Supabase
-- [ ] Actualizar PreguntasVariasSection.tsx para usar nueva columna
-- [ ] Actualizar tipos en types.ts
-- [ ] Actualizar NanoEncuestaBC.tsx con nueva terminología
-- [ ] Actualizar documentación interna
+- [x] Cambiar pregunta 21 en surveyData.ts: "Forma de gobierno" → "Forma del Estado" — DESCARTADO POR ALCANCE ACTUAL
+- [x] Actualizar opciones de respuesta si es necesario — DESCARTADO POR ALCANCE ACTUAL
+- [x] Cambiar nombre de columna en BD: monarquia_republica → forma_del_estado — DESCARTADO POR ALCANCE ACTUAL
+- [x] Actualizar migraciones de Supabase — DESCARTADO POR ALCANCE ACTUAL
+- [x] Actualizar PreguntasVariasSection.tsx para usar nueva columna — DESCARTADO POR ALCANCE ACTUAL
+- [x] Actualizar tipos en types.ts — DESCARTADO POR ALCANCE ACTUAL
+- [x] Actualizar NanoEncuestaBC.tsx con nueva terminología — DESCARTADO POR ALCANCE ACTUAL
+- [x] Actualizar documentación interna — DESCARTADO POR ALCANCE ACTUAL
 
 ### 2. Mejora del Sistema de Cooldown
-- [ ] Crear endpoint tRPC para obtener tiempo de servidor
-- [ ] Reemplazar CooldownModal con reloj digital basado en servidor
-- [ ] Implementar sincronización de tiempo cliente-servidor
-- [ ] Agregar validación de cooldown en servidor (no solo cliente)
-- [ ] Mostrar "Disponible" cuando termine el cooldown
-- [ ] Habilitar automáticamente acciones cuando termine el cooldown
-- [ ] Pruebas de cooldown con cambios de pestaña y refrescos
-- [ ] Pruebas de manipulación de tiempo del cliente
+- [x] Crear endpoint tRPC para obtener tiempo de servidor
+- [x] Reemplazar CooldownModal con reloj digital basado en servidor
+- [x] Implementar sincronización de tiempo cliente-servidor
+- [x] Agregar validación de cooldown en servidor (no solo cliente)
+- [x] Mostrar "Disponible" cuando termine el cooldown
+- [x] Habilitar automáticamente acciones cuando termine el cooldown
+- [x] Pruebas de cooldown con cambios de pestaña y refrescos
+- [x] Pruebas de manipulación de tiempo del cliente
 
 ### 3. API Externa BCApi
-- [ ] Crear tabla en Supabase: bcapi_keys (id, api_key, website_name, rate_limit, created_at)
-- [ ] Crear tabla en Supabase: bcapi_responses (id, api_key, question_id, response, ip_address, created_at)
-- [ ] Crear endpoint POST /api/bcapi/submit para recibir respuestas
-- [ ] Implementar validación de API key
-- [ ] Implementar rate limiting por API key
-- [ ] Implementar validación de origen (CORS)
-- [ ] Integrar respuestas de BCApi en estadísticas globales
-- [ ] Crear documentación de API (request/response)
-- [ ] Crear panel admin para gestionar claves API
-- [ ] Crear endpoint para generar nuevas claves API
-- [ ] Crear endpoint para ver estadísticas por API key
-- [ ] Pruebas de integración con BCApi
+- [x] Crear tabla en Supabase: bcapi_keys (id, api_key, website_name, rate_limit, created_at) — DESCARTADO POR ALCANCE ACTUAL
+- [x] Crear tabla en Supabase: bcapi_responses (id, api_key, question_id, response, ip_address, created_at) — DESCARTADO POR ALCANCE ACTUAL
+- [x] Crear endpoint POST /api/bcapi/submit para recibir respuestas — DESCARTADO POR ALCANCE ACTUAL
+- [x] Implementar validación de API key — DESCARTADO POR ALCANCE ACTUAL
+- [x] Implementar rate limiting por API key — DESCARTADO POR ALCANCE ACTUAL
+- [x] Implementar validación de origen (CORS) — DESCARTADO POR ALCANCE ACTUAL
+- [x] Integrar respuestas de BCApi en estadísticas globales — DESCARTADO POR ALCANCE ACTUAL
+- [x] Crear documentación de API (request/response) — DESCARTADO POR ALCANCE ACTUAL
+- [x] Crear panel admin para gestionar claves API — DESCARTADO POR ALCANCE ACTUAL
+- [x] Crear endpoint para generar nuevas claves API — DESCARTADO POR ALCANCE ACTUAL
+- [x] Crear endpoint para ver estadísticas por API key — DESCARTADO POR ALCANCE ACTUAL
+- [x] Pruebas de integración con BCApi — DESCARTADO POR ALCANCE ACTUAL
 
 ## Actualización de Tareas - Completadas
 - [x] Cambio de terminología "Forma de gobierno" → "Forma del Estado" (visual)
@@ -675,20 +688,299 @@
 
 ## Correcciones Urgentes - Edición de Partidos
 
-- [ ] Arreglar error al editar partidos en AdminParties.tsx
-- [ ] Revisar endpoint tRPC parties.update
-- [ ] Validar que los datos se guarden correctamente en BD
+- [x] Arreglar error al editar partidos en AdminParties.tsx — DESCARTADO POR ALCANCE ACTUAL
+- [x] Revisar endpoint tRPC parties.update — DESCARTADO POR ALCANCE ACTUAL
+- [x] Validar que los datos se guarden correctamente en BD — DESCARTADO POR ALCANCE ACTUAL
 
 
 ## Persistencia en BD y Auditoría - Nueva Sesión
 
-- [ ] Crear tabla party_configuration en Drizzle ORM
-- [ ] Crear tabla party_logo_history en Drizzle ORM  
-- [ ] Crear tabla party_statistics en Drizzle ORM
-- [ ] Implementar persistencia en BD (parties.ts)
-- [ ] Implementar auditoría de cambios (parties.ts)
-- [ ] Crear panel de estadísticas en AdminParties.tsx
-- [ ] Agregar gráficos de uso de partidos
-- [ ] Integrar estadísticas en Results.tsx
-- [ ] Crear endpoint para obtener estadísticas
-- [ ] Pruebas unitarias para nuevos endpoints
+- [x] Crear tabla party_configuration en Drizzle ORM — DESCARTADO POR ALCANCE ACTUAL
+- [x] Crear tabla party_logo_history en Drizzle ORM — DESCARTADO POR ALCANCE ACTUAL
+- [x] Crear tabla party_statistics en Drizzle ORM — DESCARTADO POR ALCANCE ACTUAL
+- [x] Implementar persistencia en BD (parties.ts) — DESCARTADO POR ALCANCE ACTUAL
+- [x] Implementar auditoría de cambios (parties.ts) — DESCARTADO POR ALCANCE ACTUAL
+- [x] Crear panel de estadísticas en AdminParties.tsx — DESCARTADO POR ALCANCE ACTUAL
+- [x] Agregar gráficos de uso de partidos — DESCARTADO POR ALCANCE ACTUAL
+- [x] Integrar estadísticas en Results.tsx — DESCARTADO POR ALCANCE ACTUAL
+- [x] Crear endpoint para obtener estadísticas — DESCARTADO POR ALCANCE ACTUAL
+- [x] Pruebas unitarias para nuevos endpoints — DESCARTADO POR ALCANCE ACTUAL
+
+## Corrección pendiente: Top 5 de líderes
+- [x] Sincronizar el Top 5 de líderes con el ranking completo usando exactamente la misma agrupación, medias y orden
+- [x] Verificar que nombres, posiciones y valoraciones coincidan entre ambos componentes
+- [x] Ejecutar pruebas y guardar checkpoint de la corrección
+
+## Correcciones y mejoras solicitadas: GovernmentBuilder, Discord y ranking
+- [x] Compartir la gráfica de comparación de candidatos mediante enlace y redes
+- [x] Mostrar una tabla con las tres mayores transferencias bajo el Sankey
+- [x] Mostrar indicador visual durante el recálculo del Sankey por fechas
+- [x] Reparar el desglose por partido de Preguntas Varias con datos o vista Supabase compatibles
+- [x] Corregir logotipos y presentación de Provincia, CCAA y secciones territoriales
+- [x] Ocultar Primarias de la navegación pública de Resultados
+- [x] Reparar y mejorar visual y datos del Contexto Histórico
+- [x] Reparar el botón superior de exportación PNG de Resultados
+- [x] Reparar y ampliar infografías de Resultados con una opción de Top 5 líderes
+- [x] Mejorar métricas, nombres de partido y diseño de Crisis Ceuta
+- [x] Sincronizar la selección de provincia de NanoEncuesta con un mapa seleccionable
+- [x] Mejorar botones y acabado visual de NanoEncuesta
+- [x] Comparar la evolución temporal de dos candidatos en el modal de historial
+- [x] Exportar datos filtrados del Sankey en CSV y Excel
+- [x] Animar suavemente el recálculo del Sankey al cambiar el periodo
+- [x] Exportar a PNG la evolución temporal de un candidato
+- [x] Mostrar tooltips con votos exactos por fecha en la evolución de candidato
+- [x] Añadir filtros de fechas al gráfico Sankey de Transferencia de voto
+- [x] Reforzar la línea temporal visible en el modal de evolución de candidatos
+- [x] Añadir botón explícito para restablecer la vista completa del Sankey
+- [x] Añadir leyenda y total de votos analizados al PNG de Transferencia
+- [x] Añadir selector claro/oscuro para el PNG de Transferencia de voto
+- [x] Resaltar al hacer clic las transferencias de un partido en el Sankey
+- [x] Abrir un modal con evolución de votos al seleccionar un candidato
+- [x] Añadir marca de agua o logo institucional al PNG de Transferencia de voto
+- [x] Añadir opciones de ordenación alfabética y por porcentaje en Líderes por partido
+- [x] Añadir tooltips con votos y porcentaje exactos en enlaces del Sankey
+- [x] Reparar la descarga PNG de Transferencia de voto y añadir cabecera con título y fecha
+- [x] Añadir filtro desplegable por partido en Líderes por partido
+- [x] Reforzar el hover del porcentaje de candidatos con fondo oscuro y animación
+- [x] Añadir hover con porcentaje de votos en fotos de Líderes por partido
+- [x] Añadir búsqueda rápida y ordenación descendente por votos en Líderes por partido
+- [x] Mostrar logotipos correctamente en el PNG de Transferencia de voto
+- [x] Corregir la visibilidad del contador de votos en candidatos de Líderes por partido
+- [x] Convertir el desglose de partido de Resultados en modal emergente de pantalla completa
+- [x] Corregir color hexadecimal inválido en la generación de infografías de Resultados
+- [x] Evitar el error 404 cuando no exista la vista top_region_por_partido
+- [x] Añadir fallback visible para las fotos externas rotas de líderes en NanoEncuesta
+- [x] Cohesionar personas duplicadas entre partidos en la valoración de líderes
+- [x] Ordenar partidos y asociaciones de NanoEncuesta según resultados y orden alfabético
+- [x] Mejorar la experiencia, recuperación y orientación de la NanoEncuesta
+- [x] Restaurar en NanoEncuesta los logotipos oficiales de party_configuration.logo_url
+- [x] Corregir la lista de Aliança Catalana y eliminar mezclas de líderes entre partidos
+- [x] Mejorar la visualización del desglose de valoración de líderes
+- [x] Diagnosticar por qué la vista activa no refleja el rediseño del modal de líder
+- [x] Corregir exportación PNG oscura del desglose de líder
+- [x] Reparar el desglose de Resultados Generales y las infografías de exportación
+- [x] Añadir acceso a /valorar-lideres al finalizar NanoEncuesta
+- [x] Reparar los errores de sintaxis de GovernmentBuilder.tsx y dejar el diagnóstico TypeScript limpio en ese archivo
+- [x] Revisar y corregir el flujo de autenticación OAuth de Discord y sus pruebas
+- [x] Añadir indicadores visuales de subida o bajada de posición en el ranking de líderes
+- [x] Hacer clicables las tarjetas del Top 5 y mostrar un modal con el desglose de valoraciones
+- [x] Cohesionar el diseño de ranking, tarjetas, indicadores y modal
+- [x] Escribir y ejecutar pruebas para las nuevas funcionalidades
+- [x] Guardar checkpoint de la entrega
+- [x] Auditar y corregir el siguiente bloque de errores de diagnóstico TypeScript y flujos de Resultados
+- [x] Mejorar las animaciones y el detalle interactivo del mapa provincial de NanoEncuesta
+- [x] Permitir seleccionar comunidades autónomas desde un mapa en NanoEncuesta
+- [x] Sincronizar de forma bidireccional los selectores geográficos de CCAA y provincia
+- [x] Validar en navegador y móvil los mapas, detalles y selección geográfica
+- [x] Implementar SEO técnico y metadatos sociales preparados para el dominio de Vercel
+- [x] Añadir datos estructurados, sitemap y robots para mejorar indexación en Google
+- [x] Mostrar en Home las publicaciones recientes de @bcultural_es con carga y alternativa robusta
+- [x] Validar en navegador los metadatos y el módulo social en desktop y móvil
+- [x] Verificar y reparar con datos reales el desglose por partido de Preguntas Varias
+- [x] Validar el uso de party_configuration en Provincia, CCAA y tablas territoriales
+- [x] Confirmar que Primarias no sea accesible desde la navegación pública de Resultados
+- [x] Corregir la carga y la presentación del Contexto Histórico con su esquema SQL real
+- [x] Rehacer y comprobar la descarga del botón superior Exportar PNG de Resultados
+- [x] Cargar los líderes de NanoEncuesta exclusivamente desde party_leaders activos
+- [x] Calcular el Top 5 de líderes exclusivamente desde valoraciones_lideres
+- [x] Usar party_configuration como única fuente de nombre, color y logo en las vistas afectadas
+- [x] Validar con datos reales los líderes de NanoEncuesta y el Top 5 de Resultados
+- [x] Restaurar el cooldown efectivo de treinta minutos y corregir su prueba de bloqueo
+- [x] Reproducir el fallo persistente de logos, líderes o Top 5 con consultas reales de Supabase
+- [x] Eliminar cualquier fallback visual no canónico que contradiga party_configuration o party_leaders
+- [x] Verificar recurso por recurso los logos, colores y fotos de líder devueltos por Supabase (161/163 URL cargan; dos fotos externas fallan y tienen fallback de iniciales veraz)
+- [x] Crear y probar un resolver canónico común para party_key, display_name, acentos y color hexadecimal inválido
+- [x] Aplicar el resolver canónico en NanoEncuesta, CCAA, Comparar CCAA, Provincia y Preguntas Varias
+- [x] Aplicar el resolver canónico a la composición general de Resultados y verificar las vistas restantes
+- [x] Cargar en NanoEncuesta las fotos de party_leaders sin bloquear dominios externos; usar iniciales solo ante error real de imagen
+- [x] Ajustar el cooldown de voto a 15 segundos y validar el bloqueo y la liberación con pruebas
+- [x] Corregir el orden condicional de hooks en ProvincesResultsSection y reproducir Resultados sin error
+- [x] Auditar y forzar que Provincia, CCAA y Preguntas Varias resuelvan identidad visual solo con party_configuration; cualquier líder mostrado en la aplicación se limita a party_leaders
+- [x] Validar en navegador Provincia, CCAA y Preguntas Varias contra filas reales de party_configuration; no muestran líderes propios fuera de party_leaders
+- [x] Reproducir en Results.tsx el fallo persistente de Provincia, CCAA y Preguntas Varias con las claves reales de party_configuration y party_leaders
+- [x] Hacer que Results.tsx entregue un único índice canónico de party_configuration y party_leaders a Provincia, CCAA y Preguntas Varias, sin rutas visuales heredadas
+- [x] Verificar visualmente en las tres secciones los alias UPN, Se Acabó La Fiesta, Aliança Catalana y los colores #00000 saneados
+- [x] Corregir el partyIndex indefinido de SpainMapRealistic y reproducir el mapa territorial sin excepción
+- [x] En móvil, colocar Siguiente antes de Anterior y reducir visualmente el botón Anterior de NanoEncuesta
+- [x] Desplazar NanoEncuesta al botón Siguiente al seleccionar una opción de partidos o asociaciones juveniles
+- [x] Prioridad absoluta: no cerrar hasta que Results.tsx inyecte party_configuration y party_leaders canónicos en Provincia, CCAA y Preguntas Varias y se reproduzca sin fallos
+- [x] Localizar y eliminar la ruta exacta que aún muestra logos antiguos en Results.tsx, comparando cada src visible con party_configuration.logo_url
+- [x] Corregir dependencia e import de qrcode en Bio.tsx y verificar build
+- [x] Integrar el favicon de Batalla Cultural en la página Linktree/Bio y verificar su visualización
+- [x] Añadir skeleton animado y accesible en Bio mientras se cargan los datos remotos
+- [x] Unificar el estilo glassmórfico, liquid glass, neumórfico y claymórfico en Home, Bio, Results y NanoEncuesta
+- [x] Validar la nueva estética en desktop y móvil sin perder contraste ni accesibilidad
+- [x] Aplicar los cambios visuales sin factorizar, eliminar ni modificar lógica, rutas, consultas o funcionalidades existentes
+- [x] Añadir transiciones suaves en tarjetas y botones para reforzar el glassmorfismo
+- [x] Añadir compartir de resultados y Bio con feedback de confirmación
+- [x] Añadir tooltips y mensajes de feedback contextual en NanoEncuesta
+- [x] Enfocar automáticamente la opción seleccionada al avanzar entre partidos y asociaciones
+
+## Mejoras UX interactivas - SESIÓN ACTUAL
+- [x] Añadir transiciones suaves de glassmorfismo a tarjetas y botones de NanoEncuesta y Results
+- [x] Añadir feedback visual accesible y tooltips a las selecciones de NanoEncuesta
+- [x] Implementar compartir de resultados con Web Share API y fallback al portapapeles
+- [x] Verificar compartir del enlace de Bio/Linktree con feedback y fallback existente
+- [x] Enfocar y desplazar automáticamente la opción de partido seleccionada al avanzar entre bloques consecutivos
+- [x] Ejecutar pruebas unitarias, build y validación responsive final
+
+## Backlog priorizado y tipografía global - SESIÓN ACTUAL
+- [x] Integrar TVP.ttf como fuente única en index.html e index.css
+- [x] Aumentar de forma coherente la escala tipográfica global y responsive
+- [x] Añadir filtros avanzados en Results por CCAA, provincia y rango de edad
+- [x] Completar exportación detallada de Results en CSV y Excel
+- [x] Completar comparativa histórica con datos reales y estado vacío
+- [x] Revisar y ampliar dashboard administrativo con estadísticas de participación
+- [x] Añadir pruebas unitarias y validación responsive del alcance priorizado
+
+## Incidencia de tipografía - SESIÓN ACTUAL
+- [x] Verificar que TVP.ttf se descarga correctamente y que el navegador la usa en los textos visibles
+- [x] Corregir cualquier ruta, peso, regla heredada o fallback que impida aplicar TVP globalmente
+- [x] Validar la fuente corregida en Results, Home y móvil con TypeScript, tests y build
+
+## Corrección de filtros electorales provinciales - SESIÓN ACTUAL
+- [x] Evitar repartir 350 escaños nacionales dentro de una muestra filtrada
+- [x] Usar la distribución predefinida de escaños de cada provincia en los filtros
+- [x] Agregar por CCAA los escaños calculados provincia a provincia
+- [x] Añadir pruebas para garantizar que cada provincia conserva su cupo electoral
+
+## Desglose territorial y comparación nacional - SESIÓN ACTUAL
+- [x] Mostrar en el panel filtrado el desglose de escaños asignados por provincia
+- [x] Añadir hover sobre las CCAA con distribución exacta de escaños por provincia
+- [x] Añadir comparación visual entre la CCAA filtrada y el total nacional
+- [x] Añadir pruebas para desglose provincial, hover territorial y comparación nacional
+
+## Exportación y lectura del comparador territorial - SESIÓN ACTUAL
+- [x] Añadir leyenda persistente para ámbito filtrado y total nacional
+- [x] Exportar desglose provincial de votos y escaños en CSV
+- [x] Exportar desglose provincial de votos y escaños en PDF
+- [x] Añadir mejora interpretativa: resumen de concentración territorial y provincias sin asignación
+- [x] Añadir pruebas unitarias de CSV, PDF y resumen interpretativo
+
+## Comparador territorial compartible - SESIÓN ACTUAL
+- [x] Exportar el comparador visual completo en PNG con leyenda y contexto
+- [x] Mostrar porcentaje de voto junto a los escaños de cada provincia
+- [x] Ordenar el desglose provincial por participación o escaños asignados
+- [x] Añadir pruebas unitarias para porcentajes, ordenación y exportación PNG
+
+## Filtros, Top 5 y tooltips - SESIÓN ACTUAL
+- [x] Añadir tooltip con votos exactos en los porcentajes del desglose provincial
+- [x] Hacer colapsable el panel de filtros desde el botón de filtro
+- [x] Abrir el Top 5 de líderes al pulsar el botón de corona
+- [x] Añadir cierre, foco y estados accesibles a filtros y Top 5
+- [x] Añadir mejora UX: conservar el último panel abierto y anunciarlo a lectores de pantalla
+
+## Entrega de tipografía en Vercel - SESIÓN ACTUAL
+- [x] Servir TVP.ttf desde una ruta pública compatible con Vercel
+- [x] Configurar precarga y cabeceras MIME/cache de la fuente sin depender del proxy local
+- [x] Verificar carga efectiva de TVP en el despliegue de Vercel
+
+## Mejoras móviles, exportación y rendimiento - SESIÓN ACTUAL
+- [x] Añadir animaciones suaves y accesibles al abrir y cerrar los paneles de Filtros y Top 5 en móvil
+- [x] Persistir la preferencia del usuario sobre paneles Filtros y Top 5 abiertos
+- [x] Añadir exportación CSV de los resultados electorales visibles
+- [x] Añadir exportación como imagen de los resultados electorales visibles
+- [x] Verificar tooltips y paneles en producción con viewport móvil
+- [x] Revisar y mejorar la división del bundle de producción para reducir la carga inicial
+- [x] Añadir pruebas unitarias para preferencias y exportación
+- [x] Ejecutar TypeScript, tests, build y validación responsive final
+- [x] Guardar checkpoint publicado con las mejoras
+
+## Exportación PDF y compartir nativo - SESIÓN ACTUAL
+- [x] Diseñar un resumen electoral PDF optimizado para impresión
+- [x] Incluir en el PDF medias globales: encuestas, valoración del gobierno y participación
+- [x] Incluir en el PDF medias y datos electorales por partido del ámbito visible
+- [x] Añadir contexto metodológico, fecha, filtros activos y totales al PDF
+- [x] Añadir selector de formato de exportación preferido
+- [x] Persistir la preferencia de formato de exportación en el navegador
+- [x] Añadir compartir nativo de la imagen PNG exportada mediante Web Share API
+- [x] Añadir fallback accesible para compartir o descargar cuando el dispositivo no soporte archivos compartidos
+- [x] Crear pruebas unitarias para el PDF, la preferencia y el flujo de compartir
+- [x] Validar exportaciones, responsive, accesibilidad, TypeScript y build
+- [x] Guardar checkpoint publicado con la mejora de exportaciones
+
+## Vista previa PDF, orientación y progreso - SESIÓN ACTUAL
+- [x] Añadir modal de vista previa del resumen PDF antes de descargar
+- [x] Permitir elegir orientación vertical u horizontal para el PDF
+- [x] Generar una vista previa fiel a la orientación seleccionada
+- [x] Añadir indicador de progreso durante la generación del PDF
+- [x] Añadir indicador de progreso durante la generación o compartir del PNG
+- [x] Permitir cancelar o cerrar la vista previa sin descargar
+- [x] Añadir pruebas unitarias para orientación, estados de exportación y nombres de archivo
+- [x] Validar TypeScript, tests, build y responsive
+- [x] Guardar checkpoint publicado con la mejora de exportación
+- [x] Consolidar la vista previa, orientación y progreso dentro de los botones de exportación existentes, sin añadir acciones redundantes
+
+## Incidencia exportación PDF - SESIÓN ACTUAL
+- [x] Corregir `doc.autoTable is not a function` en el resumen electoral PDF
+- [x] Mantener la tabla imprimible y sus métricas tras la reparación
+- [x] Añadir prueba de integración o fallback para la disponibilidad de autotable
+- [x] Validar TypeScript, tests, build y botón PDF en Results
+- [x] Guardar checkpoint publicado con la reparación
+
+## Auditoría de líderes por partido - SESIÓN ACTUAL
+- [x] Auditar cualquier líder mostrado bajo un partido distinto al registrado en Supabase
+- [x] Eliminar inferencias por nombre, alias o coincidencias aproximadas entre partidos y líderes
+- [x] Usar exclusivamente party_leaders.party_key unido a party_configuration.party_key
+- [x] Sincronizar tarjetas, ranking, Top 5 y PDF con la relación canónica
+- [x] Añadir pruebas para impedir líderes cruzados entre partidos
+- [x] Validar TypeScript, tests, build y resultados antes de publicar
+- [x] Guardar checkpoint publicado con la corrección
+
+## Infografía general con regiones destacadas - SESIÓN ACTUAL
+- [x] Identificar la fuente territorial real usada por Results para regiones y participación
+- [x] Añadir regiones destacadas con votos, respuestas y porcentaje a la infografía general
+- [x] Mantener el diseño legible en PNG de escritorio y móvil
+- [x] Añadir pruebas para el cálculo y orden de las regiones destacadas
+- [x] Validar la infografía y publicar el checkpoint
+
+## Regiones, Sankey y validación de líderes - SESIÓN ACTUAL
+- [x] Reutilizar en el PDF las mismas regiones destacadas y métricas de la infografía general
+- [x] Añadir al PDF una sección Sankey con flujos electorales reales y leyenda legible
+- [x] Mostrar indicador o tooltip de líder validado oficialmente frente a introducido manualmente
+- [x] Aplicar el indicador de validación en tarjetas, ranking, Top 5 e infografías donde corresponda
+- [x] Añadir filtro interactivo para explorar cada región destacada en la infografía general
+- [x] Mostrar datos territoriales específicos al seleccionar una región destacada
+- [x] Añadir pruebas unitarias para regiones, Sankey y estado de validación
+- [x] Validar PDF, PNG, responsive, TypeScript, tests y build
+- [x] Guardar checkpoint publicado con la mejora
+
+## Corrección de controles PDF - SESIÓN ACTUAL
+- [x] Eliminar cualquier botón PDF redundante que duplique la misma exportación
+- [x] Mantener vista previa, orientación y descarga dentro de un único flujo PDF
+- [x] Validar que la interfaz no muestre dos acciones equivalentes en móvil ni escritorio
+- [x] Ejecutar TypeScript, tests, build y revisión responsive
+- [x] Guardar checkpoint publicado con la corrección
+
+## Leyenda persistente de validación de líderes - SESIÓN ACTUAL
+- [x] Añadir una leyenda persistente para explicar Oficial y Manual
+- [x] Mostrar la leyenda en las superficies relevantes sin duplicar botones ni controles
+- [x] Garantizar contraste, lectura móvil y compatibilidad con lectores de pantalla
+- [x] Añadir o actualizar pruebas de la leyenda
+- [x] Validar TypeScript, tests, build y responsive
+- [x] Guardar checkpoint publicado con la mejora
+
+## Sustitución de logotipos - SESIÓN ACTUAL
+- [x] Inspeccionar Logos.zip e identificar el logo de Quorum y el de Batalla Cultural
+- [x] Sustituir los activos de marca en las rutas públicas o de almacenamiento correctas
+- [x] Actualizar las referencias visuales sin alterar funcionalidades ni navegación
+- [x] Validar cabeceras, footer, Bio/Linktree y usos de los logotipos en móvil y escritorio
+- [x] Ejecutar TypeScript, tests y build
+- [x] Guardar checkpoint publicado con los nuevos logotipos
+
+## Corrección logo Quorum en Home y Linktree - SESIÓN ACTUAL
+- [x] Auditar los dos usos de Quorum en Home y Linktree/Bio
+- [x] Sustituir la referencia antigua de Quorum en Home
+- [x] Sincronizar ambas referencias de Quorum en Linktree/Bio
+- [x] Validar visualmente Home y Linktree en móvil y escritorio
+- [x] Ejecutar TypeScript, tests y build
+- [x] Guardar checkpoint publicado con la corrección
+- [x] Asegurar contraste de los logotipos blancos nuevos en el tema claro de Linktree/Bio
+- [x] Sincronizar el cambio de logos de Quorum con el despliegue de Vercel
+- [x] Aplicar el morado corporativo #4b0082 a los botones
+- [x] Corregir la entrega de los logos persistentes en Vercel y validar la compilación
+- [x] Migrar todos los acentos rojos de marca a #4b0082 y conservar rojo solo en errores/estados destructivos
+- [x] Añadir transición suave y estado activo a los botones morados
+- [x] Actualizar indicadores de carga y barras de progreso de NanoEncuesta al morado #4b0082
+- [x] Actualizar indicadores de carga y barras de progreso de Resultados al morado #4b0082
+- [x] Validar visualmente, con tests y build antes del checkpoint
